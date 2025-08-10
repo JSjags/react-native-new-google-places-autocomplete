@@ -3,7 +3,15 @@
   "version": "1.0.0",
   "description": "A modern, TypeScript-first Google Places autocomplete component for React Native using the new Google Places API (New).",
   "main": "dist/index.js",
+  "module": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    }
+  },
   "files": [
     "dist",
     "README.md",
@@ -67,5 +75,11 @@
   "dependencies": {},
   "engines": {
     "node": ">=14.0.0"
+  },
+  "sideEffects": false,
+  "typesVersions": {
+    "*": {
+      "*": ["./dist/index.d.ts"]
+    }
   }
 }
