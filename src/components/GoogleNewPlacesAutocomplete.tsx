@@ -150,14 +150,12 @@ export default function GoogleNewPlacesAutocomplete({
             customLoader
           ) : (
             <>
-                            <ActivityIndicator 
-                size="small" 
-                color={loadingColor} 
+              <ActivityIndicator
+                size="small"
+                color={loadingColor}
                 style={loaderStyle}
               />
-              <Text style={styles.loadingText}>
-                Searching...
-              </Text>
+              <Text style={styles.loadingText}>Searching...</Text>
             </>
           )}
         </View>
