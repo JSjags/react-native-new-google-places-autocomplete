@@ -152,9 +152,9 @@ export default function GoogleNewPlacesAutocomplete({
             customLoader
           ) : (
             <>
-              <ActivityIndicator 
-                size="small" 
-                color={loadingColor} 
+              <ActivityIndicator
+                size="small"
+                color={loadingColor}
                 style={loaderStyle}
               />
               <Text style={[styles.loadingText, loadingTextStyle]}>
@@ -196,19 +196,17 @@ export default function GoogleNewPlacesAutocomplete({
             setTimeout(() => setShowList(false), 200);
           }}
         />
-        {loading && showLoader && (
-          customLoader ? (
-            <View style={styles.inputLoader}>
-              {customLoader}
-            </View>
+        {loading &&
+          showLoader &&
+          (customLoader ? (
+            <View style={styles.inputLoader}>{customLoader}</View>
           ) : (
             <ActivityIndicator
               size="small"
               color={loadingColor}
               style={[styles.inputLoader, loaderStyle]}
             />
-          )
-        )}
+          ))}
       </View>
 
       {showList && (
