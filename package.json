@@ -1,6 +1,6 @@
 {
   "name": "react-native-new-google-places-autocomplete",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A modern, TypeScript-first Google Places autocomplete component for React Native using the new Google Places API (New).",
   "main": "dist/index.js",
   "module": "dist/index.js",
