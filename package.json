@@ -43,7 +43,7 @@
   "bugs": {
     "url": "https://github.com/jsjags/react-native-new-google-places-autocomplete/issues"
   },
-      "homepage": "https://github.com/jsjags/react-native-new-google-places-autocomplete#readme",
+  "homepage": "https://github.com/jsjags/react-native-new-google-places-autocomplete#readme",
   "peerDependencies": {
     "react": ">=16.8.0",
     "react-native": ">=0.60.0"
