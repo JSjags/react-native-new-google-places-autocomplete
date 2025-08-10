@@ -39,6 +39,11 @@ export interface GoogleNewPlacesAutocompleteProps {
   itemTextStyle?: any;
   itemSubTextStyle?: any;
   loadingColor?: string;
+  showLoader?: boolean;
+  customLoader?: React.ReactNode;
+  loaderStyle?: any;
+  loadingText?: string;
+  loadingTextStyle?: any;
   debounceMs?: number;
   minLength?: number;
   // API Parameters (based on official documentation)

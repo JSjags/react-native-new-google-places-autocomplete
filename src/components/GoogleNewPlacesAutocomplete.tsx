@@ -26,6 +26,11 @@ export default function GoogleNewPlacesAutocomplete({
   itemTextStyle,
   itemSubTextStyle,
   loadingColor = '#007AFF',
+  showLoader = true,
+  customLoader,
+  loaderStyle,
+  loadingText = 'Searching...',
+  loadingTextStyle,
   debounceMs = 300,
   minLength = 2,
   includedRegionCodes = ['NG'],
@@ -140,11 +145,23 @@ export default function GoogleNewPlacesAutocomplete({
   );
 
   const renderEmptyList = () => {
-    if (loading) {
+    if (loading && showLoader) {
       return (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="small" color={loadingColor} />
-          <Text style={styles.loadingText}>Searching...</Text>
+          {customLoader ? (
+            customLoader
+          ) : (
+            <>
+              <ActivityIndicator 
+                size="small" 
+                color={loadingColor} 
+                style={loaderStyle}
+              />
+              <Text style={[styles.loadingText, loadingTextStyle]}>
+                {loadingText}
+              </Text>
+            </>
+          )}
         </View>
       );
     }
@@ -179,12 +196,18 @@ export default function GoogleNewPlacesAutocomplete({
             setTimeout(() => setShowList(false), 200);
           }}
         />
-        {loading && (
-          <ActivityIndicator
-            size="small"
-            color={loadingColor}
-            style={styles.inputLoader}
-          />
+        {loading && showLoader && (
+          customLoader ? (
+            <View style={styles.inputLoader}>
+              {customLoader}
+            </View>
+          ) : (
+            <ActivityIndicator
+              size="small"
+              color={loadingColor}
+              style={[styles.inputLoader, loaderStyle]}
+            />
+          )
         )}
       </View>
 

@@ -90,6 +90,11 @@ export default App;
 | `itemTextStyle`                    | `any`                        | -                         | Style for item main text                 |
 | `itemSubTextStyle`                 | `any`                        | -                         | Style for item sub text                  |
 | `loadingColor`                     | `string`                     | `'#007AFF'`               | Color for loading indicator              |
+| `showLoader`                       | `boolean`                    | `true`                    | Whether to show loading indicator        |
+| `customLoader`                     | `React.ReactNode`            | -                         | Custom loading component                 |
+| `loaderStyle`                      | `any`                        | -                         | Style for loading indicator              |
+| `loadingText`                      | `string`                     | `'Searching...'`          | Text to show while loading               |
+| `loadingTextStyle`                 | `any`                        | -                         | Style for loading text                   |
 | `debounceMs`                       | `number`                     | `300`                     | Debounce delay in milliseconds           |
 | `minLength`                        | `number`                     | `2`                       | Minimum characters before search         |
 | `includedRegionCodes`              | `string[]`                   | `['NG']`                  | Region codes for search bias             |
@@ -255,6 +260,47 @@ interface LocationRestriction {
     fontSize: 15,
     color: '#333',
   }}
+/>
+```
+
+### Custom Loading
+
+```tsx
+// Hide loader completely
+<GoogleNewPlacesAutocomplete
+  apiKey="YOUR_API_KEY"
+  showLoader={false}
+  onPlaceSelect={place => console.log(place)}
+/>
+
+// Custom loader styling
+<GoogleNewPlacesAutocomplete
+  apiKey="YOUR_API_KEY"
+  loadingColor="#FF6B6B"
+  loadingText="Finding places..."
+  loadingTextStyle={{
+    color: '#FF6B6B',
+    fontSize: 12,
+    fontStyle: 'italic',
+  }}
+  loaderStyle={{
+    marginRight: 8,
+  }}
+  onPlaceSelect={place => console.log(place)}
+/>
+
+// Custom loader component
+<GoogleNewPlacesAutocomplete
+  apiKey="YOUR_API_KEY"
+  customLoader={
+    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      <ActivityIndicator size="large" color="#4CAF50" />
+      <Text style={{ marginLeft: 8, color: '#4CAF50' }}>
+        Loading places...
+      </Text>
+    </View>
+  }
+  onPlaceSelect={place => console.log(place)}
 />
 ```
 

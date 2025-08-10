@@ -46,7 +46,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jsjags/react-native-new-google-places-autocomplete.git"
+    "url": "git+https://github.com/jsjags/react-native-new-google-places-autocomplete.git"
   },
   "bugs": {
     "url": "https://github.com/jsjags/react-native-new-google-places-autocomplete/issues"
