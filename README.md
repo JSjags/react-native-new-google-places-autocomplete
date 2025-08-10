@@ -93,8 +93,6 @@ export default App;
 | `showLoader`                       | `boolean`                    | `true`                    | Whether to show loading indicator        |
 | `customLoader`                     | `React.ReactNode`            | -                         | Custom loading component                 |
 | `loaderStyle`                      | `any`                        | -                         | Style for loading indicator              |
-| `loadingText`                      | `string`                     | `'Searching...'`          | Text to show while loading               |
-| `loadingTextStyle`                 | `any`                        | -                         | Style for loading text                   |
 | `debounceMs`                       | `number`                     | `300`                     | Debounce delay in milliseconds           |
 | `minLength`                        | `number`                     | `2`                       | Minimum characters before search         |
 | `includedRegionCodes`              | `string[]`                   | `['NG']`                  | Region codes for search bias             |
@@ -277,12 +275,6 @@ interface LocationRestriction {
 <GoogleNewPlacesAutocomplete
   apiKey="YOUR_API_KEY"
   loadingColor="#FF6B6B"
-  loadingText="Finding places..."
-  loadingTextStyle={{
-    color: '#FF6B6B',
-    fontSize: 12,
-    fontStyle: 'italic',
-  }}
   loaderStyle={{
     marginRight: 8,
   }}

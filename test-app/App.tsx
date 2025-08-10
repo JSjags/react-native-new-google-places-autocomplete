@@ -73,7 +73,6 @@ const App = () => {
               color: '#000',
             }}
             loadingColor="#007AFF"
-            loadingText="Finding places..."
           />
         </View>
 
@@ -86,12 +85,6 @@ const App = () => {
             includedRegionCodes={['NG']}
             languageCode="en"
             loadingColor="#FF6B6B"
-            loadingText="Searching for places..."
-            loadingTextStyle={{
-              color: '#FF6B6B',
-              fontSize: 12,
-              fontStyle: 'italic',
-            }}
             containerStyle={{
               marginBottom: 20,
             }}

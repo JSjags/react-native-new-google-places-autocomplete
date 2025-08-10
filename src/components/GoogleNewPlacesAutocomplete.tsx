@@ -29,8 +29,6 @@ export default function GoogleNewPlacesAutocomplete({
   showLoader = true,
   customLoader,
   loaderStyle,
-  loadingText = 'Searching...',
-  loadingTextStyle,
   debounceMs = 300,
   minLength = 2,
   includedRegionCodes = ['NG'],
@@ -152,13 +150,13 @@ export default function GoogleNewPlacesAutocomplete({
             customLoader
           ) : (
             <>
-              <ActivityIndicator
-                size="small"
-                color={loadingColor}
+                            <ActivityIndicator 
+                size="small" 
+                color={loadingColor} 
                 style={loaderStyle}
               />
-              <Text style={[styles.loadingText, loadingTextStyle]}>
-                {loadingText}
+              <Text style={styles.loadingText}>
+                Searching...
               </Text>
             </>
           )}
